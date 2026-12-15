@@ -1,6 +1,6 @@
 # Academic English Toolkit（学术英语工具箱）
 
-[github.com/yuluo-zero/academic-english-toolkit](https://github.com/yuluo-zero/academic-english-toolkit)
+[github.com/yuluo-zero/academic-english-toolkit](https://github.com/yuluo-zero/academic-english-toolkit) · [最新 Release](https://github.com/yuluo-zero/academic-english-toolkit/releases/latest)
 
 把一门大学学术英语课里真正有用的方法，整理成一个**可移植的 Agent Skill**：既能给当前 AI 用，也能安装到支持 `SKILL.md` 的其他 AI Agent 里，适合单独开源。
 

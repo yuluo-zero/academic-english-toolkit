@@ -1,6 +1,6 @@
 # Academic English Toolkit
 
-[github.com/yuluo-zero/academic-english-toolkit](https://github.com/yuluo-zero/academic-english-toolkit)
+[github.com/yuluo-zero/academic-english-toolkit](https://github.com/yuluo-zero/academic-english-toolkit) · [Latest release](https://github.com/yuluo-zero/academic-english-toolkit/releases/latest)
 
 A portable Agent Skill for university-level academic English: source-based writing, paraphrasing, summarising, synthesising, IEEE referencing, academic reading, listening and note-taking, presentations, exam preparation, and academic vocabulary.
 
