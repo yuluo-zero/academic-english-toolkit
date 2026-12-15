@@ -149,7 +149,7 @@ The `evals/` directory contains a behaviour-check protocol, eleven cases (paragr
 
 - Frontmatter and internal links are checked by the repository's validation script. Run `python scripts/validate_skill.py` after changes.
 - The distributable zip is rebuilt with `python scripts/build_zip.py`; its entries are compared with the skill directory before release.
-- GitHub Actions runs the validator, checks that the zip is current, and tests a project-local install on push and pull request.
+- GitHub Actions runs the validator, checks that the zip contents match the skill directory, and tests a project-local install on push and pull request.
 - The skill was installed and loaded in DeepSeek Harness as a user-level skill during development.
 - The structure follows the Agent Skills `SKILL.md` convention. Behaviour in other clients depends on their current skill-loading implementation and should be checked after installation.
 - The examples are illustrative and intentionally use placeholder citations; they are not factual evidence.
@@ -174,6 +174,7 @@ academic-english-toolkit/
 │   └── academic-english-toolkit/
 ├── scripts/
 │   ├── build_zip.py
+│   ├── check_zip.py
 │   ├── install.ps1
 │   ├── install.sh
 │   └── validate_skill.py

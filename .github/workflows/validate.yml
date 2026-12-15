@@ -16,15 +16,13 @@ jobs:
           python-version: "3.x"
 
       - name: Check Python syntax
-        run: python -m py_compile scripts/validate_skill.py scripts/build_zip.py
+        run: python -m py_compile scripts/validate_skill.py scripts/build_zip.py scripts/check_zip.py
 
       - name: Validate skill package
         run: python scripts/validate_skill.py
 
-      - name: Check distribution zip is current
-        run: |
-          python scripts/build_zip.py
-          git diff --exit-code dist/academic-english-toolkit.zip
+      - name: Check distribution zip contents
+        run: python scripts/check_zip.py
 
       - name: Test project-local install
         run: |

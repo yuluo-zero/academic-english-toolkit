@@ -158,7 +158,7 @@ Use academic-english-toolkit to turn my research notes into a 5-minute presentat
 
 - 结构、frontmatter 与内部链接由仓库中的校验脚本检查；改动后可运行 `python scripts/validate_skill.py`。
 - 分发的 zip 用 `python scripts/build_zip.py` 重建；发布前会与技能目录逐文件比对。
-- GitHub Actions 会在 push 和 pull request 时运行校验、检查 zip 是否最新，并测试项目级安装。
+- GitHub Actions 会在 push 和 pull request 时运行校验、检查 zip 内容是否与技能目录一致，并测试项目级安装。
 - 开发时已在 DeepSeek Harness 中作为用户级技能安装并加载。
 - 其他客户端的行为取决于其当前版本对 Agent Skills 的加载方式，安装后建议用一个真实任务测试。
 - 示例为教学过程示意，引用均为占位，不构成事实依据。
@@ -183,6 +183,7 @@ academic-english-toolkit/
 │   └── academic-english-toolkit/
 ├── scripts/
 │   ├── build_zip.py
+│   ├── check_zip.py
 │   ├── install.ps1
 │   ├── install.sh
 │   └── validate_skill.py
