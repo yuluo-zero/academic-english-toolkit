@@ -1,0 +1,34 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/validate_skill.py scripts/build_zip.py
+
+      - name: Validate skill package
+        run: python scripts/validate_skill.py
+
+      - name: Check distribution zip is current
+        run: |
+          python scripts/build_zip.py
+          git diff --exit-code dist/academic-english-toolkit.zip
+
+      - name: Test project-local install
+        run: |
+          tmp="$(mktemp -d)"
+          bash scripts/install.sh project project "$tmp"
+          test -f "$tmp/.agents/skills/academic-english-toolkit/SKILL.md"
+          test -f "$tmp/.claude/skills/academic-english-toolkit/SKILL.md"

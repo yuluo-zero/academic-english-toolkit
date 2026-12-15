@@ -57,15 +57,35 @@ A manually run smoke test, not a benchmark. The same model family and the same t
 | Structure | Good general review, but not tied to a named paragraph model | Uses IDAC-style diagnosis (topic vs controlling idea; evidence vs analysis) and a task verdict |
 | Source use | Flags missing reference list and vague attribution | Also flags an uncited claim and the mismatch between "studies" and [1]/[2] |
 | Feedback format | Two strengths, three fixes, rewrite, issue | Verdict, top three, model fix, checklist, next step |
-| Reference load | None | Five reference modules |
+| Reference load | None | Five reference modules (first run); three after the load-budget rule |
 | Guardrail | Notes citations cannot be verified | Notes citations cannot be verified; keeps the review scoped |
+
+## Follow-up run after the load-budget rule
+
+A second skill-guided run used the same prompt after the load-budget rule was added (skill version 1.2.0). It reported using three reference files instead of five:
+
+```text
+References used: checklists.md, writing-paragraphs.md, using-sources.md
+```
+
+Its verdict was:
+
+> The topic is clear and the paragraph has a rough claim–support–conclusion shape; two sources are cited and the prose is readable. But it mostly reports, lacks a controlling idea, and its conclusion is not earned.
+
+It still flagged the topic-versus-claim problem, vague attribution, and the over-reaching conclusion. Its model rewrite stayed closer to the paragraph's evidence:
+
+> "Some studies suggest that green space reduces stress [1], but these findings concern green space rather than parks specifically."
+
+That rewrite adds an analytical point about scope rather than a new piece of evidence. It also used file names rather than local paths in the "references used" line.
+
+This is one follow-up run in one environment. It suggests the load-budget rule can reduce reference load, but it is not a controlled before/after measurement.
 
 ## Honest limitations
 
 - The baseline was already useful. The skill's advantage here is **process consistency and diagnosis**, not a dramatic difference in raw writing knowledge.
-- The skill-guided response loaded five reference modules for a short review. That is more than necessary; the router can be tightened for small review tasks.
-- Both rewrites add something the original paragraph does not support: the baseline adds "though findings vary"; the skill-guided rewrite adds "expansion costs". A model rewrite should stay within the paragraph's evidence or mark the added point as a suggestion to support. After this test, the skill's working rules and feedback format were tightened so model rewrites stay within the evidence.
-- One case, one run, no blind scoring. Treat this as a demonstration of the kind of output the skill encourages, not proof of improvement on grades.
+- The first skill-guided response loaded five reference modules for a short review. The load-budget rule reduced that to three in the follow-up run, but the prompt and environment were not controlled across runs.
+- Both rewrites in the first pair add something the original paragraph does not support: the baseline adds "though findings vary"; the skill-guided rewrite adds "expansion costs". A model rewrite should stay within the paragraph's evidence or mark the added point as a suggestion to support. After that test, the skill's working rules and feedback format were tightened so model rewrites stay within the evidence.
+- One case, a small number of runs, no blind scoring. Treat this as a demonstration of the kind of output the skill encourages, not proof of improvement on grades.
 
 ## How to reproduce
 

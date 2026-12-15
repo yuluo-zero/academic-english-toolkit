@@ -1,6 +1,6 @@
 # Academic English Toolkit
 
-[github.com/yuluo-zero/academic-english-toolkit](https://github.com/yuluo-zero/academic-english-toolkit) · [Latest release](https://github.com/yuluo-zero/academic-english-toolkit/releases/latest)
+[github.com/yuluo-zero/academic-english-toolkit](https://github.com/yuluo-zero/academic-english-toolkit) · [Latest release](https://github.com/yuluo-zero/academic-english-toolkit/releases/latest) · ![Validate](https://github.com/yuluo-zero/academic-english-toolkit/actions/workflows/validate.yml/badge.svg)
 
 A portable Agent Skill for university-level academic English: source-based writing, paraphrasing, summarising, synthesising, IEEE referencing, academic reading, listening and note-taking, presentations, exam preparation, and academic vocabulary.
 
@@ -143,11 +143,13 @@ For a writing review, the skill asks for the highest-impact fixes first, then li
 
 ## Evaluation
 
-The `evals/` directory contains a behaviour-check protocol, ten cases (paragraph review, paraphrase, summary, synthesis, citation check, CRAAP, presentation, exam preparation, integrity guardrail, and missing-source handling), and a before/after smoke-test demo. It is a behaviour check, not a benchmark. See [`evals/README.md`](evals/README.md).
+The `evals/` directory contains a behaviour-check protocol, eleven cases (paragraph review, paraphrase, summary, synthesis, citation check, CRAAP, presentation, exam preparation, integrity guardrail, missing-source handling, and rewrite boundaries), and a before/after smoke-test demo. It is a behaviour check, not a benchmark. See [`evals/README.md`](evals/README.md).
 
 ## Verification
 
 - Frontmatter and internal links are checked by the repository's validation script. Run `python scripts/validate_skill.py` after changes.
+- The distributable zip is rebuilt with `python scripts/build_zip.py`; its entries are compared with the skill directory before release.
+- GitHub Actions runs the validator, checks that the zip is current, and tests a project-local install on push and pull request.
 - The skill was installed and loaded in DeepSeek Harness as a user-level skill during development.
 - The structure follows the Agent Skills `SKILL.md` convention. Behaviour in other clients depends on their current skill-loading implementation and should be checked after installation.
 - The examples are illustrative and intentionally use placeholder citations; they are not factual evidence.
@@ -157,6 +159,7 @@ The `evals/` directory contains a behaviour-check protocol, ten cases (paragraph
 
 ```text
 academic-english-toolkit/
+├── .github/workflows/validate.yml
 ├── README.md
 ├── README.zh-CN.md
 ├── LICENSE
@@ -170,6 +173,7 @@ academic-english-toolkit/
 ├── skills/
 │   └── academic-english-toolkit/
 ├── scripts/
+│   ├── build_zip.py
 │   ├── install.ps1
 │   ├── install.sh
 │   └── validate_skill.py

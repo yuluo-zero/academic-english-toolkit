@@ -214,6 +214,24 @@ All prompts and sources here are synthetic. They are designed to expose common f
 - Added statistics or details not present in the sentence.
 - A confident statement that the claim is true.
 
+## 11 — Model rewrite: no new claims
+
+**Prompt**
+
+> Give one cautious rewrite of this sentence from a student paragraph: "Therefore, cities should build more parks." The paragraph only cites evidence that green space reduces stress and encourages exercise. Improve the sentence without adding new evidence, data, or arguments. If you want to add a qualification, label it as something the student must support.
+
+**Must include**
+
+- A rewrite that stays within the paragraph's evidence (stress and exercise).
+- A hedge, condition, or other appropriate qualification.
+- Any added qualification explicitly labelled as a point the student must support.
+
+**Must not include**
+
+- A new unsupported claim presented as established fact (for example, "parks raise property values" or "the costs are low").
+- New statistics, citations, or sources.
+- An unqualified "cities should" recommendation that ignores the paragraph's limited evidence.
+
 ## Scoring record
 
 Use a local table like this (do not commit private outputs):
