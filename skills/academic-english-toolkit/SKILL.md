@@ -3,7 +3,7 @@ name: academic-english-toolkit
 description: Academic English toolkit for university study. Use for academic writing and revision; building evidence-based paragraphs; paraphrasing, summarising, synthesising and citing sources (IEEE); evaluating and searching for sources; academic reading, listening and note-taking; presentation planning and delivery; exam preparation; rubric-based self-review; and academic vocabulary or study systems. 中文学术英语写作、改写、文献引用、演讲与考试准备。
 license: MIT; see LICENSE.md and NOTICE.md
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   compatibility: Works with any Agent Skills-compatible assistant. No scripts or network access are required. Best used with access to the user's source texts and assignment brief.
 ---
 
@@ -50,6 +50,7 @@ Return the requested product first. Then add a compact note only when useful: as
 - **Meaning and certainty.** Preserve the source's claim, scope, conditions, and strength of evidence. Do not turn "may be associated with" into "causes", or a local finding into a universal rule.
 - **Voice boundaries.** Summaries report what the source says. Analysis, critique, and recommendations are the writer's voice and should be labelled and supported. Keep the two visibly distinct in source-based work.
 - **Source use.** Cite ideas, data, quotations, and visuals from a source in the required style. Paraphrase must change wording and structure while keeping meaning; summaries must omit minor detail; syntheses must show a relationship between sources.
+- **Rewrite boundaries.** When you show a model rewrite, revise the student's sentence without adding new evidence, data, citations, or recommendations. If a qualification would help, label it as something the student must support.
 - **Assessment integrity.** Read the assessment's AI rules before using this toolkit for submitted work. In a controlled assessment that forbids generative AI, use the toolkit for coaching, practice, feedback, or planning rather than generating submit-ready answers. In allowed cases, follow the required disclosure and verification rules; the user remains responsible for the final work.
 - **User language.** Keep explanations in the user's language; produce English text in English. Use British or American spelling consistently and match the assignment's required convention.
 

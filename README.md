@@ -141,12 +141,17 @@ For a writing review, the skill asks for the highest-impact fixes first, then li
 - **Assessment integrity.** The skill distinguishes coaching from generating submit-ready work and points the user to the assessment's AI rules.
 - **Original prose.** The methods are distilled from course materials but the wording, examples, and organization are new.
 
+## Evaluation
+
+The `evals/` directory contains a behaviour-check protocol, ten cases (paragraph review, paraphrase, summary, synthesis, citation check, CRAAP, presentation, exam preparation, integrity guardrail, and missing-source handling), and a before/after smoke-test demo. It is a behaviour check, not a benchmark. See [`evals/README.md`](evals/README.md).
+
 ## Verification
 
 - Frontmatter and internal links are checked by the repository's validation script. Run `python scripts/validate_skill.py` after changes.
 - The skill was installed and loaded in DeepSeek Harness as a user-level skill during development.
 - The structure follows the Agent Skills `SKILL.md` convention. Behaviour in other clients depends on their current skill-loading implementation and should be checked after installation.
 - The examples are illustrative and intentionally use placeholder citations; they are not factual evidence.
+- The evaluation cases and the smoke-test demo are behavioural, not a controlled benchmark or a claim about exam scores.
 
 ## Repository layout
 
@@ -158,6 +163,10 @@ academic-english-toolkit/
 ├── NOTICE.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── evals/
+│   ├── README.md
+│   ├── cases.md
+│   └── demo.md
 ├── skills/
 │   └── academic-english-toolkit/
 ├── scripts/

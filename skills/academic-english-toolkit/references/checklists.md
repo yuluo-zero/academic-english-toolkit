@@ -144,4 +144,4 @@ Example:
 >
 > **Next step:** revise paragraph 2 with one analysis sentence per source, then check that the conclusion follows.
 
-Keep feedback specific and actionable. Do not rewrite the whole submission unless the user asks for a rewrite; give them a model of the move they need to make.
+Keep feedback specific and actionable. Do not rewrite the whole submission unless the user asks for a rewrite; give them a model of the move they need to make. When you provide a model fix, rewrite the student's sentence without introducing new data, citations, or claims; mark any suggested addition as something the student must support.

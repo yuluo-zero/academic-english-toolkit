@@ -150,12 +150,17 @@ Use academic-english-toolkit to turn my research notes into a 5-minute presentat
 - 开源许可证为 MIT（见 `LICENSE`），只覆盖本仓库原创文本。若之后加入第三方内容，需单独说明。
 - 如果要把这个技能发到公开仓库，建议保留 `NOTICE.md`、`LICENSE`，并在发布说明中写清“不是官方课程材料，不代表学校或课程团队”。
 
+## 评测
+
+`evals/` 里包含行为评测协议、10 个案例（段落审稿、改写、摘要、综合、引用检查、CRAAP、演讲、考试准备、受控考核的诚信边界、缺少来源信息）和一个前后对比 demo。它是行为检查，不是 benchmark。详见 [`evals/README.md`](evals/README.md)。
+
 ## 验证状态
 
 - 结构、frontmatter 与内部链接由仓库中的校验脚本检查；改动后可运行 `python scripts/validate_skill.py`。
 - 开发时已在 DeepSeek Harness 中作为用户级技能安装并加载。
 - 其他客户端的行为取决于其当前版本对 Agent Skills 的加载方式，安装后建议用一个真实任务测试。
 - 示例为教学过程示意，引用均为占位，不构成事实依据。
+- 评测案例和前后对比 demo 是行为检查，不是严格 benchmark，也不能据此宣称考试成绩提升。
 
 ## 目录结构
 
@@ -167,6 +172,10 @@ academic-english-toolkit/
 ├── NOTICE.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── evals/
+│   ├── README.md
+│   ├── cases.md
+│   └── demo.md
 ├── skills/
 │   └── academic-english-toolkit/
 ├── scripts/
