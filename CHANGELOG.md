@@ -8,6 +8,7 @@
 - Added `scripts/build_zip.py` for deterministic, cross-platform zip builds.
 - Added GitHub Actions CI for validation, zip-content consistency, and a project-local install test, using current Node 24-compatible action versions.
 - Recorded a follow-up smoke test showing the reference-load change (five modules to three).
+- Documented and verified `skills` CLI discovery/installation.
 - Bumped the skill metadata version to 1.2.0.
 
 ## 1.1.0 — 2026-12-15

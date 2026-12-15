@@ -62,6 +62,18 @@ cd academic-english-toolkit
 
 这个包遵循开放的 `SKILL.md` 结构（Agent Skills 约定）。基本动作就是把 `skills/academic-english-toolkit` 这个文件夹放进对应 Agent 的技能目录。
 
+如果用 [`skills` CLI](https://github.com/vercel-labs/skills)，它可以直接发现并安装这个仓库：
+
+```bash
+npx skills add yuluo-zero/academic-english-toolkit --skill academic-english-toolkit
+```
+
+CLI 在交互模式下会询问安装范围和目标客户端。Claude Code 的脚本化示例：
+
+```bash
+npx skills add yuluo-zero/academic-english-toolkit --skill academic-english-toolkit --project --agent claude-code --copy
+```
+
 ### 用脚本安装
 
 在仓库根目录运行（Windows PowerShell）：
@@ -160,6 +172,7 @@ Use academic-english-toolkit to turn my research notes into a 5-minute presentat
 - 分发的 zip 用 `python scripts/build_zip.py` 重建；发布前会与技能目录逐文件比对。
 - GitHub Actions 会在 push 和 pull request 时运行校验、检查 zip 内容是否与技能目录一致，并测试项目级安装。
 - 开发时已在 DeepSeek Harness 中作为用户级技能安装并加载。
+- 验证时用 `skills` CLI 成功发现并安装到 Claude Code 项目目标（copy 模式）。
 - 其他客户端的行为取决于其当前版本对 Agent Skills 的加载方式，安装后建议用一个真实任务测试。
 - 示例为教学过程示意，引用均为占位，不构成事实依据。
 - 评测案例和前后对比 demo 是行为检查，不是严格 benchmark，也不能据此宣称考试成绩提升。

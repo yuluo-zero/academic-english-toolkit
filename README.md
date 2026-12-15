@@ -58,6 +58,18 @@ cd academic-english-toolkit
 
 The skill follows the open `SKILL.md` format. Install the folder `skills/academic-english-toolkit` into the skills directory your agent reads.
 
+If you use the [`skills` CLI](https://github.com/vercel-labs/skills), it can discover and install this repository:
+
+```bash
+npx skills add yuluo-zero/academic-english-toolkit --skill academic-english-toolkit
+```
+
+The CLI asks for a target scope and client in interactive mode. A scripted Claude Code example is:
+
+```bash
+npx skills add yuluo-zero/academic-english-toolkit --skill academic-english-toolkit --project --agent claude-code --copy
+```
+
 ### Install script
 
 Windows PowerShell, from the repository root:
@@ -151,6 +163,7 @@ The `evals/` directory contains a behaviour-check protocol, eleven cases (paragr
 - The distributable zip is rebuilt with `python scripts/build_zip.py`; its entries are compared with the skill directory before release.
 - GitHub Actions runs the validator, checks that the zip contents match the skill directory, and tests a project-local install on push and pull request.
 - The skill was installed and loaded in DeepSeek Harness as a user-level skill during development.
+- The repository was discovered and installed with the `skills` CLI (Claude Code project target, copy mode) during verification.
 - The structure follows the Agent Skills `SKILL.md` convention. Behaviour in other clients depends on their current skill-loading implementation and should be checked after installation.
 - The examples are illustrative and intentionally use placeholder citations; they are not factual evidence.
 - The evaluation cases and the smoke-test demo are behavioural, not a controlled benchmark or a claim about exam scores.
